@@ -1,0 +1,23 @@
+#include <graphics.h>
+#include <conio.h>
+#include <dos.h>
+
+int main() {
+    int gd = DETECT, gm;
+    int x = 100, y = 200;
+
+    // Initialize graphics mode (update path if using Turbo C++)
+    initgraph(&gd, &gm, "C:\\Turboc3\\BGI");
+
+    // Loop to move the circle across the X-axis
+    for (x = 100; x <= 500; x += 5) {
+        cleardevice();          // Clear the previous frame
+        setcolor(YELLOW);       // Set outline color
+        circle(x, y, 40);       // Draw circle at new X position
+        delay(30);              // Pause for 30 milliseconds to control speed
+    }
+
+    getch();
+    closegraph();               // Close graphics mode
+    return 0;
+}
